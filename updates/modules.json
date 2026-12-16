@@ -1,5 +1,18 @@
 {
   "schemaVersion": 1,
   "channel": "stable",
-  "modules": []
+  "modules": [
+    {
+      "id": "phasmophobia",
+      "name": "6668 Phasmophobia",
+      "game": "Phasmophobia",
+      "version": "1.0.0",
+      "status": "released",
+      "downloadUrl": "https://github.com/slideos6668/6668-Hub/releases/download/v0.1.0/6668-Phasmophobia-Module-1.0.0.zip",
+      "fileName": "6668-Phasmophobia-Module-1.0.0.zip",
+      "sha256": "bc943ccba5d2427e10b9e429aeff51d346da5815abd8c9b247330d8a87b34f37",
+      "engine": "Unity",
+      "runtime": "IL2CPP"
+    }
+  ]
 }
