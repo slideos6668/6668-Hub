@@ -1,14 +1,14 @@
 {
   "product": "6668-hub",
   "channel": "stable",
-  "status": "unreleased",
+  "status": "released",
   "version": "0.1.0",
-  "releasedAt": null,
-  "downloadUrl": null,
-  "fileName": null,
+  "releasedAt": "2026-12-16T20:28:57Z",
+  "downloadUrl": "https://github.com/slideos6668/6668-Hub/releases/download/v0.1.0/6668-Hub-Windows-x64.zip",
+  "fileName": "6668-Hub-Windows-x64.zip",
   "platform": "windows",
   "architecture": "x64",
-  "sha256": null,
-  "releaseNotes": null,
+  "sha256": "66ca3d1d2a1bacd2473756c9ccda94261d35a448dfeca090dd1931745990e5b7",
+  "releaseNotes": "Initial public release of 6668 Hub 0.1.0.",
   "minimumUpdaterVersion": "0.1.0"
 }
