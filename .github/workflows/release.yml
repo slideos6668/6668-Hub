@@ -57,6 +57,8 @@ jobs:
 
       - name: Build Hub and module
         shell: pwsh
+        env:
+          HUB_VERSION: ${{ steps.version.outputs.version }}
         run: ./app/Build-Hub.ps1
 
       - name: Package release assets and checksums
