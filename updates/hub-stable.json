@@ -1,0 +1,10 @@
+{
+  "product": "6668-hub",
+  "channel": "stable",
+  "version": "0.0.0",
+  "releasedAt": null,
+  "downloadUrl": null,
+  "sha256": null,
+  "releaseNotes": "No public stable release has been published yet.",
+  "minimumUpdaterVersion": "0.0.0"
+}
