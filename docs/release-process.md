@@ -1,29 +1,22 @@
-# Publishing a 6668 Hub release
+# Publishing finished 6668 Hub packages
 
-The website reads public GitHub Releases automatically. The module directory reads `catalog/modules.json`. The Hub and module update feeds live in `updates/`.
+The public repository contains the website, release metadata, documentation, and finished binary downloads only. **The desktop application's source code stays private and is never committed here.**
 
-## One-time source setup
+## Publishing process
 
-The repository currently contains the website and release metadata, not the desktop application source. Put the contents of the current 6668 Hub source package into the repository's `app/` folder (so `app/Build-Hub.ps1`, `app/Hub.Desktop/`, `app/Frontend/`, and `app/Plugins.Phasmophobia/` exist). Keep `docs/`, `updates/`, and `catalog/` at the repository root.
+1. Keep the current 6668 Hub source package on the maintainer's Windows PC or private storage.
+2. Install Visual Studio with .NET desktop development (and preferably C++ desktop development), .NET 8 SDK, Node.js LTS, and GitHub CLI.
+3. Run `gh auth login` with an account that can publish releases to this repository.
+4. From the private/local source folder, run `Publish-Release.ps1 -Version "0.1.0"`.
+5. The script builds and packages the Hub and Phasmophobia module locally, computes SHA-256 checksums, then uploads only the finished ZIP packages and checksum file to a GitHub Release.
+6. The script updates both root release metadata and the copies under `docs/` used by GitHub Pages.
 
-## Build and publish
+The script does not upload C#, C++, XAML, TypeScript, project files, or source archives.
 
-1. Open **Actions → Build and publish 6668 Hub release**.
-2. Choose **Run workflow** and enter a version such as `0.1.0`, or push a tag such as `v0.1.0`.
-3. GitHub Actions builds the Windows x64 Hub and Phasmophobia module on a Windows runner.
-4. The workflow creates a GitHub Release containing the Hub ZIP, standalone module ZIP, and `SHA256SUMS.txt`.
-5. It updates `updates/hub-stable.json`, `updates/modules.json`, and `catalog/modules.json` with actual release URLs and SHA-256 hashes. GitHub Pages then serves the updated catalog.
+## Before publishing
 
-Do not publish a release from an untested build. Test the Hub and module on a clean Windows machine before tagging a production release.
+Test the Hub and module on Windows before creating a production release. Use a new semantic version for each release. The Downloads page reads GitHub Releases automatically; the Modules page and Hub update check read the published JSON feeds.
 
 ## Update safety
 
-- The manifests are metadata, not an updater by themselves. The desktop app must fetch the stable manifest, compare semantic versions, download to a staging directory, verify SHA-256, and only then offer/apply the update.
-- Never execute a downloaded file before its checksum is verified.
-- Do not replace the running Hub executable in place. A separate updater/bootstrapper should stage the replacement, wait for the Hub to exit, back up the current install, apply the new files, and roll back if validation fails.
-- Do not update or remove an active module. Deactivate it first; modules with native bridges may need the game process to exit before their files can safely be replaced.
-- The Phasmophobia module version is read from `app/Plugins.Phasmophobia/plugin.json`.
-
-## Current state
-
-No release is published yet. The manifests intentionally contain no download URLs or hashes, so the website will not offer an unverified download.
+The current Hub checks for a newer stable release and offers a download link. It does not silently replace the running executable. A separate staged updater/bootstrapper with checksum verification, backup, restart coordination, and rollback is still required for fully automatic installation. Active modules and native bridges must not be replaced while they are in use.
