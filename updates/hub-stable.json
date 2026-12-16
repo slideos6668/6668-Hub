@@ -1,10 +1,14 @@
 {
   "product": "6668-hub",
   "channel": "stable",
-  "version": "0.0.0",
+  "status": "unreleased",
+  "version": "0.1.0",
   "releasedAt": null,
   "downloadUrl": null,
+  "fileName": null,
+  "platform": "windows",
+  "architecture": "x64",
   "sha256": null,
-  "releaseNotes": "No public stable release has been published yet.",
-  "minimumUpdaterVersion": "0.0.0"
+  "releaseNotes": null,
+  "minimumUpdaterVersion": "0.1.0"
 }
