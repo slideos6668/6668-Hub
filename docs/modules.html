@@ -1,1 +1,17 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Modules — 6668 Hub</title><link rel="stylesheet" href="style.css"></head><body><header class="nav"><a class="brand" href="./">6668<span>HUB</span></a><nav><a href="./">Home</a><a href="downloads.html">Downloads</a><a href="documentation.html">Documentation</a><a href="https://github.com/slideos6668/6668-Hub">GitHub</a></nav></header><main><p class="eyebrow">MODULE DIRECTORY</p><h1>Modules</h1><p class="lead">Browse approved module releases and their compatibility details.</p><section class="panel"><h2>Catalog is being prepared</h2><p>Module entries will be published here when maintainers have uploaded a release package and completed compatibility information. Only use packages linked from official releases.</p></section></main><footer>© 6668 Hub · <a href="https://github.com/slideos6668/6668-Hub">GitHub repository</a></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Modules — 6668 Hub</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="nav"><a class="brand" href="./">6668<span>HUB</span></a><nav><a href="./">Home</a><a href="downloads.html">Downloads</a><a href="documentation.html">Documentation</a><a href="https://github.com/slideos6668/6668-Hub">GitHub</a></nav></header>
+<main><p class="eyebrow">MODULE DIRECTORY</p><h1>Modules</h1><p class="lead">Browse modules published in the official catalog. Each listing includes its game, supported runtime, version, and verified package link.</p>
+<section id="module-list" class="module-list"><div class="panel"><h2>Loading module catalog…</h2><p>Reading the official catalog.</p></div></section>
+<p class="notice">Only packages listed in this catalog and linked to official GitHub Releases should be treated as verified 6668 Hub modules.</p></main>
+<footer>© 6668 Hub · <a href="https://github.com/slideos6668/6668-Hub">GitHub repository</a></footer>
+<script>
+const target=document.getElementById('module-list');const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+fetch('../catalog/modules.json').then(r=>{if(!r.ok)throw new Error('Catalog returned '+r.status);return r.json()}).then(data=>{
+ const items=(data.modules||[]).filter(m=>m.status==='released'&&m.downloadUrl&&m.sha256);
+ if(!items.length){target.innerHTML='<div class="panel"><h2>No modules published yet</h2><p>The catalog is online, but no module has been marked as released. The Phasmophobia module will appear here after its package has been built, tested, uploaded to a GitHub Release, and given a SHA-256 checksum.</p></div>';return;}
+ target.innerHTML=items.map(m=>'<article class="module-card"><div class="eyebrow">'+esc(m.game||'GAME MODULE')+'</div><h2>'+esc(m.name)+'</h2><p>'+esc(m.description)+'</p><dl><div><dt>Version</dt><dd>'+esc(m.version)+'</dd></div><div><dt>Engine</dt><dd>'+esc(m.engine||'—')+'</dd></div><div><dt>Runtime</dt><dd>'+esc(m.runtime||'—')+'</dd></div></dl><a class="button primary" href="'+esc(m.downloadUrl)+'">Download module</a><p class="checksum">SHA-256: <code>'+esc(m.sha256)+'</code></p></article>').join('');
+}).catch(err=>{target.innerHTML='<div class="panel"><h2>Catalog unavailable</h2><p>'+esc(err.message)+'. Visit the repository to view catalog data.</p></div>';});
+</script></body></html>
