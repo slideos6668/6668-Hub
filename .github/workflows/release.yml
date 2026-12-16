@@ -127,6 +127,8 @@ jobs:
             minimumUpdaterVersion = "0.1.0"
           }
           $hub | ConvertTo-Json -Depth 8 | Set-Content "updates/hub-stable.json" -Encoding utf8
+          New-Item -ItemType Directory -Force "docs/updates" | Out-Null
+          Copy-Item "updates/hub-stable.json" "docs/updates/hub-stable.json" -Force
           $module = @{
             id = "phasmophobia"
             name = "6668 Phasmophobia"
@@ -142,6 +144,7 @@ jobs:
           }
           $feed = @{ schemaVersion = 1; channel = "stable"; generatedAt = $releasedAt; modules = @($module) }
           $feed | ConvertTo-Json -Depth 8 | Set-Content "updates/modules.json" -Encoding utf8
+          Copy-Item "updates/modules.json" "docs/updates/modules.json" -Force
           $catalogModule = @{
             id = "phasmophobia"
             name = "6668 Phasmophobia"
@@ -158,8 +161,10 @@ jobs:
           }
           $catalog = @{ schemaVersion = 1; generatedAt = $releasedAt; modules = @($catalogModule) }
           $catalog | ConvertTo-Json -Depth 8 | Set-Content "catalog/modules.json" -Encoding utf8
+          New-Item -ItemType Directory -Force "docs/catalog" | Out-Null
+          Copy-Item "catalog/modules.json" "docs/catalog/modules.json" -Force
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add updates/hub-stable.json updates/modules.json catalog/modules.json
+          git add updates/hub-stable.json updates/modules.json catalog/modules.json docs/updates/hub-stable.json docs/updates/modules.json docs/catalog/modules.json
           git commit -m "Publish release manifests for $env:RELEASE_TAG"
           git push origin main
